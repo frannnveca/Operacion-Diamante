@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación Diamante</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="juego">
+
+        <div id="pantallaInicio" class="pantalla">
+            <div class="panel">
+                <h1>OPERACIÓN DIAMANTE</h1>
+                <p class="subtitulo">Robo en el museo</p>
+                <p>Entra al museo, consigue las llaves y llega a la salida sin que te atrapen.</p>
+
+                <form id="registroJugador">
+                    <h2>Identificación del agente</h2>
+                    <label for="nombreJugador">Ingresa tu nombre</label>
+                    <input id="nombreJugador" maxlength="30" required autocomplete="off" placeholder="Tu nombre">
+                    <button type="submit">Iniciar operación</button>
+                </form>
+                <section id="introduccion" class="oculto">
+                    <h2 id="saludoJugador"></h2>
+                    <p>El museo está bajo vigilancia. Consigue las tres llaves, recupera el diamante y escapa antes de que termine el tiempo.</p>
+                    <p>El tiempo corre. No dejes que te atrapen.</p>
+                    <button id="verTutorial" type="button">Ver instrucciones</button>
+                </section>
+                <section id="seleccionNivel" class="oculto">
+                <h2>Selecciona un nivel</h2>
+
+                <div class="niveles">
+                    <button type="button" class="btn-nivel" data-nivel="0">
+                        Nivel 1 <span>Fácil · 8 min</span>
+                    </button>
+
+                    <button type="button" class="btn-nivel" data-nivel="1">
+                        Nivel 2 <span>Medio · 7 min</span>
+                    </button>
+
+                    <button type="button" class="btn-nivel" data-nivel="2">
+                        Nivel 3 <span>Difícil · 6 min</span>
+                    </button>
+                </div>
+
+                <div class="ayuda">
+                    <p><b>W A S D:</b> mover al ladrón en primera persona</p>
+                    <p><b>Rueda del mouse:</b> zoom</p><p><b>SHIFT:</b> correr &nbsp; <b>C:</b> agacharse</p>
+                    <p><b>ESPACIO:</b> saltar láseres bajos</p><p><b>MOUSE:</b> mirar alrededor</p><p><b>B:</b> tienda &nbsp; <b>E:</b> observar exhibición &nbsp; <b>ESC:</b> pausar o continuar</p>
+                </div>
+                <p>Salta los láseres bajos y agáchate bajo los altos. Las monedas dan puntos, los relojes suman 30 segundos y el nitro potencia tu carrera con SHIFT. ¡Cuidado con las placas naranjas: sacan pinchos y los aros rojos muestran el alcance de visión de cada guardia!</p>
+                <button id="cambiarNombre" type="button">Cambiar nombre</button>
+                </section>
+            </div>
+        </div>
+
+        <div id="hud" class="oculto">
+            <div class="dato">
+                Nivel: <span id="nivelTexto">1</span>
+            </div>
+
+            <div class="dato">
+                Llaves: <span id="llavesTexto">0/3</span>
+            </div>
+
+            <div class="dato">
+                Diamante: <span id="diamanteTexto">No</span>
+            </div>
+
+            <div class="dato">
+                Alertas: <span id="alertasTexto">0/3</span>
+            </div>
+
+            <div class="dato">Búsqueda: <span id="busquedaTexto">Normal</span></div>
+            <div class="dato">
+                Tiempo: <span id="tiempoTexto">00:00</span>
+            </div>
+
+            <div class="dato">Puntos: <span id="bonosTexto">0 | Nitro: 0s</span></div>
+            <button id="carrito" type="button">🛒 Tienda (B)</button>
+            <div id="mensaje">
+                Busca las llaves en ambos pisos
+            </div>
+        </div>
+
+        <div id="pantallaPausa" class="pantalla oculto">
+            <div class="panel">
+                <h2>Juego pausado</h2>
+                <button id="tiendaPausa">🛒 Tienda</button>
+                <button id="continuar">Continuar</button>
+                <button id="volverMenu">Volver al menú</button>
+            </div>
+        </div>
+
+        <div id="pantallaTienda" class="pantalla oculto"><div class="panel"><h2>🛒 Tienda de mejoras</h2><p>Saldo: <span id="saldoTienda">0</span> monedas</p><p>Nitro: 8 segundos de velocidad extra</p><button data-compra="nitro">Comprar nitro · 150</button><p>Reloj: +30 segundos</p><button data-compra="tiempo">Comprar reloj · 150</button><p><button id="cerrarTienda">Continuar misión</button></p></div></div>
+        <div id="pantallaFinal" class="pantalla oculto">
+            <div class="panel">
+                <h2 id="tituloFinal">¡Misión completada!</h2>
+                <p id="textoFinal"></p>
+
+                <button id="siguienteNivel">Siguiente nivel</button>
+                <button id="reintentar">Volver a jugar</button>
+                <button id="menuFinal">Menú principal</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

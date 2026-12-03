@@ -1,0 +1,251 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101820;
+    color: white;
+}
+
+#juego {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* Escenario 3D */
+
+#juego > canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Pantallas del juego */
+
+.pantalla {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 10, 18, 0.82);
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.panel {
+    position: relative;
+    width: min(90%, 540px);
+    padding: 30px;
+    text-align: center;
+    background: #1b2935;
+    border: 2px solid #d7a83e;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    z-index: 101;
+    pointer-events: auto;
+}
+
+h1 {
+    color: #f2c14e;
+    margin: 0 0 5px;
+    font-size: 32px;
+}
+
+h2 {
+    color: #f2c14e;
+    margin-top: 22px;
+}
+
+.subtitulo {
+    margin-top: 0;
+    color: #d6dce2;
+    font-size: 19px;
+}
+
+.panel p {
+    line-height: 1.5;
+}
+
+/* Seleccion de niveles */
+
+.niveles {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+    pointer-events: auto;
+    z-index: 102;
+}
+
+/* Botones */
+
+button {
+    position: relative;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 18px;
+    color: #101820;
+    background: #f2c14e;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    pointer-events: auto !important;
+    z-index: 103;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+button:hover {
+    background: #ffe08a;
+    transform: translateY(-2px);
+}
+
+button:active {
+    background: #d7a83e;
+    transform: scale(0.97);
+}
+
+.btn-nivel {
+    flex: 1;
+    min-height: 65px;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+.btn-nivel span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: normal;
+    pointer-events: none;
+}
+
+/* Instrucciones */
+
+.ayuda {
+    margin-top: 20px;
+    padding: 10px;
+    background: #263846;
+    border-radius: 8px;
+    color: #e3e8ec;
+    font-size: 13px;
+}
+
+.ayuda p {
+    margin: 5px;
+}
+
+/* Informacion de la partida */
+
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.dato {
+    background: rgba(13, 25, 35, 0.88);
+    padding: 10px 14px;
+    border-left: 4px solid #f2c14e;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+#mensaje {
+    margin-left: auto;
+    padding: 10px 15px;
+    background: rgba(13, 25, 35, 0.88);
+    border-radius: 5px;
+    color: #ffe08a;
+}
+
+/* Ocultar pantallas */
+
+.oculto {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* Pausa y fin de partida */
+
+#pantallaPausa .panel,
+#pantallaFinal .panel {
+    max-width: 420px;
+}
+
+#pantallaPausa button,
+#pantallaFinal button {
+    margin: 6px;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 600px) {
+    .niveles {
+        flex-direction: column;
+    }
+
+    #hud {
+        font-size: 12px;
+    }
+
+    .dato {
+        padding: 7px 9px;
+    }
+
+    #mensaje {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+#mira { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); color:white; font-size:25px; text-shadow:0 0 4px black; }
+#hud.alarma::after { content:''; position:fixed; inset:0; border:12px solid #ff2222; box-shadow:inset 0 0 70px #ff222288; animation:alarma .4s infinite alternate; pointer-events:none; }
+@keyframes alarma { from {opacity:.35} to {opacity:1} }
+#minimapa { position:fixed; right:18px; top:82px; width:190px; height:190px; border-radius:50%; border:3px solid #d7a83e; background:#101820; box-shadow:0 4px 16px #0008; pointer-events:none; }
+#hud #mensaje { margin-right:210px; }
+@media(max-width:700px){#minimapa{width:120px;height:120px;top:125px;} #hud #mensaje{margin-right:130px;}}
+
+#hud #minimapa { position:fixed; top:15px; right:15px; left:auto; bottom:auto; width:170px; height:170px; aspect-ratio:1; border-radius:50%; }
+#hud { right:200px; }
+#hud #mensaje { margin-right:0; }
+@media(max-width:700px){#hud #minimapa{width:105px;height:105px;} #hud{right:125px;}}
+
+#registroJugador {display:flex;flex-direction:column;gap:12px;}
+#nombreJugador {width:100%;padding:13px;border:1px solid #d7a83e;border-radius:7px;background:#101820;color:white;font-size:16px;}
+#pantallaInicio .panel {max-height:95vh;overflow:auto;}
+#cambiarNombre {background:#263846;color:white;}
+
+#carrito{pointer-events:auto;} #pantallaTienda{z-index:10;} #pantallaTienda button:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+/* Pista de interacción con exhibiciones (tecla E) */
+#pista { position:fixed; left:50%; bottom:11%; transform:translateX(-50%); padding:9px 18px; background:rgba(13,25,35,.86); border:1px solid #d7a83e; border-radius:8px; color:#ffe08a; font-weight:bold; pointer-events:none; opacity:0; transition:opacity .2s; }
+#pista.visible { opacity:1; }
+
+/* Estilo más llamativo */
+h1 { text-shadow:0 0 12px #f2c14e99, 0 0 30px #f2c14e55; letter-spacing:2px; animation:brillo 2.4s ease-in-out infinite alternate; }
+@keyframes brillo { from { text-shadow:0 0 6px #f2c14e66; } to { text-shadow:0 0 18px #ffe08a, 0 0 40px #f2c14e88; } }
+.panel { box-shadow:0 0 28px #d7a83e55, 0 10px 35px rgba(0,0,0,.5); }
+.btn-nivel:nth-child(1) { background:#5bd37a; }
+.btn-nivel:nth-child(2) { background:#f2c14e; }
+.btn-nivel:nth-child(3) { background:#ff6b5a; }
+.dato { box-shadow:0 0 10px #0006; }
+#mensaje { border-left:4px solid #ff6b5a; }
